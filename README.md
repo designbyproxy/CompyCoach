@@ -33,23 +33,18 @@ When you come back from a pause, you get at least 2 minutes before a break can s
 
 **Walks wait for decent weather.** Add your ZIP code from the menu and CompyCoach skips the walk when it feels colder than 45°F, when it's raining or snowing, or when rain looks likely in the next hour. It offers the walk again later that day once things clear up. Without a ZIP, walks are always on the table.
 
+**Walks fit your day.** Not everyone can head out mid-afternoon. **Set Walk Hours…** in the menu lets you pick up to four windows, say 7 to 8:30 AM and noon to 1, and walks only come up inside them. Turn on **Only in daylight** and they also wait for sunrise and stop at sunset where you live, worked out on your Mac from your ZIP. A walk that comes up outside your hours waits for the next break inside them. Leave it empty and walks can come up any time.
+
 **Want a warning first?** Turn on **10-Second Heads-Up** in the menu and a small countdown appears in the corner of your screen before each break.
 
 ## Install
 
 1. [Download CompyCoach.dmg](https://github.com/designbyproxy/CompyCoach/releases/latest/download/CompyCoach.dmg), open it, and drag **CompyCoach** into **Applications**.
-2. Open CompyCoach from your Applications folder. macOS will say it can't check the app for malicious software, because CompyCoach is a free side project without a paid Apple developer certificate. Click **Done**.
-3. Open **System Settings → Privacy & Security**, scroll down to the message about CompyCoach, and click **Open Anyway**. Confirm with your password or Touch ID.
+2. Open CompyCoach from your Applications folder. macOS asks once whether you want to open an app downloaded from the internet. Click **Open**.
 
-You only do this once. After that, CompyCoach opens like any other app. Look for its icon in the menu bar at the top right of your screen.
+CompyCoach is signed by Designbyproxy LLC and notarized by Apple, so macOS knows where it came from. Look for its icon in the menu bar at the top right of your screen.
 
 To have it start when you log in, choose **Launch at Login** from its menu. (This only works once the app is in your Applications folder.)
-
-**Prefer Terminal?** This replaces steps 2 and 3:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/CompyCoach.app
-```
 
 ## The menu
 
@@ -60,6 +55,7 @@ Click the icon in the menu bar to see:
 - **Today's tally** and your **current targets**
 - **Next:** how long until the next break, or why it's paused
 - **Set Home ZIP for Walk Weather…**
+- **Set Walk Hours…** to limit walks to certain times of day, or to daylight
 - **Launch at Login** and **10-Second Heads-Up**
 - **Skip Next** to push the next break back a full interval
 - **About CompyCoach**
@@ -98,7 +94,7 @@ Requires a recent Xcode.
 
 | Script | What it does |
 |---|---|
-| `scripts/package.sh` | Builds a Release copy and writes `build/CompyCoach.dmg`, ready to attach to a GitHub release. |
+| `scripts/package.sh` | Builds a Release copy and writes `build/CompyCoach.dmg`, ready to attach to a GitHub release. With a Developer ID certificate in the keychain and a `CompyCoach-notary` profile saved by `xcrun notarytool store-credentials`, it also signs, notarizes and staples the disk image. Without them it makes an ad-hoc signed build. |
 | `scripts/make-screenshots.sh` | Recaptures every image in `docs/screenshots/` from a debug build. Each takeover fills your screen for a few seconds while it runs. Pass names (`walk eyes`) to redo just those. |
 | `scripts/make-icons.swift` | Regenerates the app and menu bar icons from `logo.svg`. |
 

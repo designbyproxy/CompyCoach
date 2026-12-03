@@ -101,7 +101,8 @@ final class TriggerEngine: ObservableObject {
     // Active time before a desk exercise stands in for a walk that was put off.
     private static let walkStandInDelay: ClosedRange<TimeInterval> = 10 * 60 ... 15 * 60
 
-    // Set when the walk's turn came up but the weather was too cold or wet.
+    // Set when the walk's turn came up but the weather was too cold or wet,
+    // or it was outside the user's walk hours.
     // The walk is offered again on later nudges today once conditions improve.
     private var walkOwedDate: Date?
 
@@ -209,7 +210,7 @@ final class TriggerEngine: ObservableObject {
         // resurfaces ahead of the rotation as soon as the weather allows it.
         var walkBlockedByWeather = false
         if walkPending {
-            if await WeatherService.shared.isWalkWeatherOK() {
+            if await Self.walkConditionsOK() {
                 walkOwedDate = nil
                 return .walk
             }
@@ -230,10 +231,17 @@ final class TriggerEngine: ObservableObject {
             // Too cold or wet: substitute the next exercise, but keep the walk owed
             // so it comes back once conditions improve.
             if walkBlockedByWeather { continue }
-            if await WeatherService.shared.isWalkWeatherOK() { return .walk }
+            if await Self.walkConditionsOK() { return .walk }
             walkOwedDate = Date()
             continue
         }
+    }
+
+    /// A walk needs an hour the user has allowed it in, and then decent weather.
+    /// Either way it stays owed and comes back at a later nudge once both are fine.
+    private static func walkConditionsOK() async -> Bool {
+        guard WalkSchedule.shared.allows() else { return false }
+        return await WeatherService.shared.isWalkWeatherOK()
     }
 
     private func walkSkipsToday() -> [Date] {

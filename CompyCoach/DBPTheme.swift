@@ -28,6 +28,12 @@ enum DBP {
 
     static let nsGround = NSColor(hex: 0x0a0a0a)
 
+    // State: info. Tint is the banner ground, deep its border, light the icon only.
+    // State color never colors text: pair it with an icon and a word.
+    static let infoTint  = Color(hex: 0x051a29)
+    static let infoDeep  = Color(hex: 0x0d5279)
+    static let infoLight = Color(hex: 0x77b6e1)
+
     // MARK: Radius
 
     static let radiusXS: CGFloat = 2  // tags, chips, bars

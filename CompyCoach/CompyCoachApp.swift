@@ -32,6 +32,11 @@ enum ScreenshotMode {
         ]
         if name == "about" {
             AboutWindowController.shared.show()
+        } else if name == "walkhours" {
+            // Sample home and hours, never saved, so the image doesn't reveal the real ones.
+            WeatherService.shared.useSampleHome()
+            WalkSchedule.shared.useSample()
+            WalkScheduleWindowController.shared.show()
         } else if name == "menu" {
             // Shows a sample home (never saved) and opens the menu bar menu.
             WeatherService.shared.useSampleHome()
@@ -43,7 +48,7 @@ enum ScreenshotMode {
             if exercise == .walk { WeatherService.shared.useSampleReading() }
             InterruptionPanelManager.shared.show(exercise: exercise)
         } else {
-            print("Unknown screenshot \"\(name)\". Try: about, menu, \(exercises.keys.sorted().joined(separator: ", "))")
+            print("Unknown screenshot \"\(name)\". Try: about, menu, walkhours, \(exercises.keys.sorted().joined(separator: ", "))")
             NSApp.terminate(nil)
         }
     }
@@ -73,6 +78,7 @@ private struct MenuBarContent: View {
     @ObservedObject private var store: DataStore
     @ObservedObject private var engine: TriggerEngine
     @ObservedObject private var weather: WeatherService
+    @ObservedObject private var schedule = WalkSchedule.shared
     @State private var launchAtLogin: Bool
     @AppStorage(HeadsUpController.defaultsKey) private var headsUp = false
 
@@ -106,6 +112,10 @@ private struct MenuBarContent: View {
         Button(weather.homeZIP == nil ? "Set Home ZIP for Walk Weather…" : "Change Home ZIP…") {
             // Let the menu finish closing before putting up a modal dialog.
             DispatchQueue.main.async { HomeZIPPrompt.run() }
+        }
+        Text(schedule.summary)
+        Button("Set Walk Hours…") {
+            DispatchQueue.main.async { WalkScheduleWindowController.shared.show() }
         }
 
         Divider()

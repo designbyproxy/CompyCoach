@@ -130,6 +130,15 @@ final class WeatherService: ObservableObject {
         _ = await currentReading()  // warm the cache so the menu shows conditions
     }
 
+    // MARK: Sun
+
+    /// Sunrise and sunset at home on the day containing `date`, or nil with no home set
+    /// (or where the sun doesn't rise or set that day).
+    func sunTimes(on date: Date) -> SunTimes.Day? {
+        guard let lat = latitude, let lon = longitude else { return nil }
+        return SunTimes.day(containing: date, latitude: lat, longitude: lon)
+    }
+
     // MARK: Walk decision
 
     /// True if a walk should be suggested right now.
@@ -199,6 +208,8 @@ final class WeatherService: ObservableObject {
     func useSampleHome() {
         homeZIP = "90210"
         homePlaceName = "Beverly Hills, California"
+        latitude = 34.07     // so sunrise and sunset match the sample, not the real home
+        longitude = -118.40
         useSampleReading()
     }
     #endif

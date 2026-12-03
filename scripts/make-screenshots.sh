@@ -40,12 +40,13 @@ shoot() {
     id=$("$DERIVED/window-id" "$pid")
     screencapture -x -o -l "$id" "$OUT/$name.png"
     kill "$pid"; wait "$pid" 2>/dev/null || true
-    if [ "$name" != about ] && [ "$name" != menu ]; then sips -Z 2880 "$OUT/$name.png" >/dev/null; fi
+    if [ "$name" != about ] && [ "$name" != menu ] && [ "$name" != walkhours ]; then sips -Z 2880 "$OUT/$name.png" >/dev/null; fi
     echo "wrote $OUT/$name.png"
 }
 
 shoot about   1.5
 shoot menu    1.5  # sample home: 90210; debug items hidden
+shoot walkhours 1.5  # sample hours (7–8:30 AM, noon–1 PM, daylight); sample home: 90210
 shoot squats  3.5
 shoot pushups 3.5
 shoot situps  3.5
