@@ -24,8 +24,11 @@ cd "$(dirname "$0")/.."
 BUILD=build/package
 ARCHIVE=$BUILD/CompyCoach.xcarchive
 EXPORT=$BUILD/export
-STAGE=$BUILD/dmg
 DMG=build/CompyCoach.dmg
+
+# Kept outside $BUILD so it survives the clean below.
+DMGBUILD_VENV=build/dmgbuild-venv
+DMGBUILD_VERSION=1.6.5  # dmg/build.py's workaround is tested against this
 
 NOTARY_PROFILE=${NOTARY_PROFILE:-CompyCoach-notary}
 
@@ -33,6 +36,13 @@ NOTARY_PROFILE=${NOTARY_PROFILE:-CompyCoach-notary}
 #   Developer ID Application: Some Name (ABCDE12345)
 IDENTITY=$(security find-identity -v -p codesigning |
     sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)
+
+# With an older CompyCoach image still open, the new one mounts as
+# "CompyCoach 1" while it's built and its background link points there.
+if [ -d /Volumes/CompyCoach ]; then
+    echo "Eject the CompyCoach disk image in Finder first, then run this again." >&2
+    exit 1
+fi
 
 rm -rf "$BUILD" "$DMG"
 mkdir -p "$BUILD"
@@ -61,10 +71,15 @@ fi
 codesign --verify --deep --strict "$APP"
 
 echo "Making disk image…"
-mkdir -p "$STAGE"
-cp -R "$APP" "$STAGE/"
-ln -s /Applications "$STAGE/Applications"
-hdiutil create -volname CompyCoach -srcfolder "$STAGE" -ov -format UDZO "$DMG" -quiet
+# dmgbuild writes the window layout in dmg/settings.py (background, icon spots)
+# straight into the image, without scripting Finder; dmg/build.py runs it.
+# It lives in its own virtualenv under build/, set up on first run.
+if ! "$DMGBUILD_VENV/bin/python" -c "import dmgbuild" 2>/dev/null; then
+    echo "Installing dmgbuild into $DMGBUILD_VENV…"
+    python3 -m venv "$DMGBUILD_VENV"
+    "$DMGBUILD_VENV/bin/pip" install -q "dmgbuild==$DMGBUILD_VERSION"
+fi
+"$DMGBUILD_VENV/bin/python" dmg/build.py -s dmg/settings.py -D app="$APP" CompyCoach "$DMG" >/dev/null
 
 if [ -n "$IDENTITY" ]; then
     codesign --sign "$IDENTITY" --timestamp "$DMG"

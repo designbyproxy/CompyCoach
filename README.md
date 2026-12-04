@@ -97,6 +97,8 @@ Requires a recent Xcode.
 | `scripts/package.sh` | Builds a Release copy and writes `build/CompyCoach.dmg`, ready to attach to a GitHub release. With a Developer ID certificate in the keychain and a `CompyCoach-notary` profile saved by `xcrun notarytool store-credentials`, it also signs, notarizes and staples the disk image. Without them it makes an ad-hoc signed build. |
 | `scripts/make-screenshots.sh` | Recaptures every image in `docs/screenshots/` from a debug build. Each takeover fills your screen for a few seconds while it runs. Pass names (`walk eyes`) to redo just those. |
 | `scripts/make-icons.swift` | Regenerates the app and menu bar icons from `logo.svg`. |
+| `scripts/make-dmg-background.swift` | Redraws the install window's background (`dmg/background.png` and `@2x`): the app icon extruded straight toward Applications into an arrowhead, in the same dithered pixel walls as the takeover's numbers. It warns if the arrow runs into a label Finder draws. |
+| `scripts/make-dmg-template.swift` | Redraws `dmg/template@2x.png`, a guide to where Finder draws the icons and labels in the install window (as laid out in `dmg/settings.py`). |
 
 Debug builds add test buttons to the bottom of the menu (Trigger Panel, Trigger Walk, Seed Test Data, and so on). The log in `~/Library/Application Support/CompyCoach/log.json` is append-only, one JSON object per line. `targets.json` holds the current targets.
 
