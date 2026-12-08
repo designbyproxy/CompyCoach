@@ -462,13 +462,15 @@ main { display: block; }
 
 /* ---------- Menu ---------- */
 
-.menu-grid {
+.menu-grid { display: grid; gap: 48px; }
+.menu-shots {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
-  gap: 24px 48px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
   align-items: start;
+  max-width: 900px;
 }
-.menu-shot { margin: 0; max-width: 460px; }
+.menu-shot { margin: 0; }
 .menu-shot img { border-radius: 10px; }
 .menu-list .row { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); padding: 18px 0; }
 
@@ -685,7 +687,6 @@ main { display: block; }
   .hero-side { max-width: 640px; }
   .break { grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); row-gap: 28px; }
   .break-copy { grid-column: 2; }
-  .menu-grid { grid-template-columns: minmax(0, 1fr); }
   .takeover-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; align-content: center; }
 }
 
@@ -706,6 +707,7 @@ main { display: block; }
   .section-head { margin-bottom: 48px; }
   .row, .menu-list .row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .rules { grid-template-columns: minmax(0, 1fr); }
+  .menu-shots { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
   .step { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; }
   .step-num { font-size: 40px; }
   .btn { padding: 0 24px; }

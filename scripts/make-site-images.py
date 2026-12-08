@@ -31,9 +31,10 @@ def main() -> None:
             height = round(source.height * width / source.width)
             save_webp(source.resize((width, height), Image.LANCZOS), OUT / f"{name}-{width}.webp")
 
-    # The menu keeps its transparent corners.
-    menu = Image.open(SHOTS / "menu.png").convert("RGBA")
-    save_webp(menu, OUT / "menu.webp", quality=88)
+    # The menu and the Walk Hours window keep their transparent corners.
+    for name in ["menu", "walkhours"]:
+        window = Image.open(SHOTS / f"{name}.png").convert("RGBA")
+        save_webp(window, OUT / f"{name}.webp", quality=88)
 
     # Social preview: the walk takeover cropped to 1200x630.
     walk = Image.open(SHOTS / "walk.png").convert("RGB")

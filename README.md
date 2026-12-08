@@ -35,6 +35,8 @@ When you come back from a pause, you get at least 2 minutes before a break can s
 
 **Walks fit your day.** Not everyone can head out mid-afternoon. **Set Walk Hours…** in the menu lets you pick up to four windows, say 7 to 8:30 AM and noon to 1, and walks only come up inside them. Turn on **Only in daylight** and they also wait for sunrise and stop at sunset where you live, worked out on your Mac from your ZIP. A walk that comes up outside your hours waits for the next break inside them. Leave it empty and walks can come up any time.
 
+<img src="docs/screenshots/walkhours.png" alt="The Walk Hours window, with two windows set and Only in daylight on" width="420">
+
 **Want a warning first?** Turn on **10-Second Heads-Up** in the menu and a small countdown appears in the corner of your screen before each break.
 
 ## Install
