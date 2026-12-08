@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CompyCoach: small exercise breaks for your Mac</title>
+  <meta name="description" content="CompyCoach lives in your Mac's menu bar and, about once an hour, takes over the screen with something small to do: a few squats, a stretch, a walk. Free and open source.">
+  <link rel="canonical" href="https://compycoach.designbyproxy.com/">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CompyCoach">
+  <meta property="og:title" content="CompyCoach: small exercise breaks for your Mac">
+  <meta property="og:description" content="Your computer doesn't care about your health. CompyCoach takes over the screen about once an hour with a few squats, a stretch, or a walk.">
+  <meta property="og:url" content="https://compycoach.designbyproxy.com/">
+  <meta property="og:image" content="https://compycoach.designbyproxy.com/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CompyCoach's walk break: Time to go for a walk, 64 degrees and clear.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="img/favicon-64.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cabin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.remove("no-js")</script>
+  <script type="module" src="js/page.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CompyCoach",
+    "operatingSystem": "macOS 13 or later",
+    "applicationCategory": "HealthApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "downloadUrl": "https://github.com/designbyproxy/CompyCoach/releases/latest/download/CompyCoach.dmg",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": { "@type": "Organization", "name": "Design by Proxy", "url": "https://designbyproxy.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top" aria-label="CompyCoach, back to top">
+        <img src="img/logo.svg" alt="" width="26" height="26">
+        CompyCoach
+      </a>
+      <button class="countdown" type="button" data-countdown aria-label="Take a sample break now">
+        <span class="label" data-countdown-label><span class="wide-only">Next </span>break</span>
+        <span class="countdown-value" data-countdown-value aria-hidden="true">3:00</span>
+      </button>
+      <a class="btn-text nav-github" href="https://github.com/designbyproxy/CompyCoach">
+        GitHub
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+      <a class="btn btn-primary btn-sm nav-download" href="https://github.com/designbyproxy/CompyCoach/releases/latest/download/CompyCoach.dmg">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero: laid out like the app's takeover. The numeral counts the [data-exercise] rows below;
+         page.js fills it in, and the 6 here is what shows without JavaScript. -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <h1 class="claim display" id="hero-title">
+          <span class="claim-top">Your computer doesn't care about your health.</span>
+          <span class="claim-row">
+            <span class="numeral extrude" data-count data-text="6">6</span>
+            <span class="claim-unit">Simple exercises<br>it will now insist&nbsp;on.</span>
+          </span>
+        </h1>
+
+        <div class="hero-side">
+          <p class="lede">CompyCoach lives in your Mac's menu bar. About once an hour it takes over the screen with something small to do: a few squats, a stretch, a walk around the block. Do it, tap Confirm, and get back to work. Keep up, and it asks for a little more.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/designbyproxy/CompyCoach/releases/latest/download/CompyCoach.dmg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+              Download for Mac
+            </a>
+            <a class="btn btn-outline" href="https://github.com/designbyproxy/CompyCoach">
+              Read the source
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+          <dl class="meta">
+            <div><dt class="label">Version</dt><dd data-version>1.0.5</dd></div>
+            <div><dt class="label">Price</dt><dd>Free</dd></div>
+            <div><dt class="label">Needs</dt><dd>macOS 13 or later</dd></div>
+            <div><dt class="label">Runs on</dt><dd>Apple silicon and Intel</dd></div>
+            <div><dt class="label">License</dt><dd>MIT</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- The breaks. One [data-exercise] row per exercise: add a row when the app gets a new one,
+         and the hero numeral and section title count it. -->
+    <section class="section" id="breaks" aria-labelledby="breaks-title">
+      <div class="timed">
+        <div class="rail"><div class="rail-sticky"><span class="time">9:00 AM</span><span class="label">Sat down</span></div></div>
+        <div class="section-head">
+          <h2 class="display display-l reveal" id="breaks-title"><span data-count-word>Six</span> breaks, spread across your workday.</h2>
+          <p class="lede reveal" style="--delay: 80ms">Breaks land 45 to 75 minutes apart. There's no window to minimize and nothing to snooze, so the quickest way back to work is to do the thing.</p>
+        </div>
+      </div>
+
+      <ol class="breaks">
+        <li class="break" data-exercise="squats">
+          <div class="rail"><div class="rail-sticky"><span class="time">10:02 AM</span><span class="label">Break 1</span></div></div>
+          <figure class="screen reveal">
+            <img src="img/squats-960.webp" srcset="img/squats-960.webp 960w, img/squats-1600.webp 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 80vw, 640px" width="1600" height="900" loading="lazy" decoding="async" alt="The squats takeover: Squats, 10 reps, and a field asking how many you did.">
+          </figure>
+          <div class="break-copy reveal" style="--delay: 80ms">
+            <h3 class="display display-m">Squats</h3>
+            <p>The one meeting your legs get invited to.</p>
+            <dl class="spec mono">
+              <div><dt>Verified by</dt><dd>You</dd></div>
+              <div><dt>Never below</dt><dd>5 reps</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="break" data-exercise="pushups">
+          <div class="rail"><div class="rail-sticky"><span class="time">11:09 AM</span><span class="label">Break 2</span></div></div>
+          <figure class="screen reveal">
+            <img src="img/pushups-960.webp" srcset="img/pushups-960.webp 960w, img/pushups-1600.webp 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 80vw, 640px" width="1600" height="900" loading="lazy" decoding="async" alt="The push-ups takeover: Push-ups, 8 reps.">
+          </figure>
+          <div class="break-copy reveal" style="--delay: 80ms">
+            <h3 class="display display-m">Push-ups</h3>
+            <p>The floor works. So does a sturdy desk, and the app will never know which you picked.</p>
+            <dl class="spec mono">
+              <div><dt>Never below</dt><dd>4 reps</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="break" data-exercise="walk">
+          <div class="rail"><div class="rail-sticky"><span class="time">12:15 PM</span><span class="label">Break 3</span></div></div>
+          <figure class="screen reveal">
+            <img src="img/walk-960.webp" srcset="img/walk-960.webp 960w, img/walk-1600.webp 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 80vw, 640px" width="1600" height="900" loading="lazy" decoding="async" alt="The walk takeover: Time to go for a walk, 64 degrees and clear, with Confirm and I can't right now buttons.">
+          </figure>
+          <div class="break-copy reveal" style="--delay: 80ms">
+            <h3 class="display display-m">Walk</h3>
+            <p>Some problems solve themselves somewhere around the end of the block.</p>
+            <dl class="spec mono">
+              <div><dt>How often</dt><dd>Once a day</dd></div>
+              <div><dt>Skips</dt><dd>Cold, rain and snow</dd></div>
+              <div><dt>Pass twice</dt><dd>Done for the day</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="break" data-exercise="situps">
+          <div class="rail"><div class="rail-sticky"><span class="time">1:24 PM</span><span class="label">Break 4</span></div></div>
+          <figure class="screen reveal">
+            <img src="img/situps-960.webp" srcset="img/situps-960.webp 960w, img/situps-1600.webp 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 80vw, 640px" width="1600" height="900" loading="lazy" decoding="async" alt="The sit-ups takeover: Sit-ups, 12 reps.">
+          </figure>
+          <div class="break-copy reveal" style="--delay: 80ms">
+            <h3 class="display display-m">Sit-ups</h3>
+            <p>The back of your chair has been doing your core's job all morning.</p>
+            <dl class="spec mono">
+              <div><dt>Never below</dt><dd>5 reps</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="break" data-exercise="stretch">
+          <div class="rail"><div class="rail-sticky"><span class="time">2:31 PM</span><span class="label">Break 5</span></div></div>
+          <figure class="screen reveal">
+            <img src="img/stretch-960.webp" srcset="img/stretch-960.webp 960w, img/stretch-1600.webp 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 80vw, 640px" width="1600" height="900" loading="lazy" decoding="async" alt="The stretch takeover: Stand up and stretch for 45 seconds, with a timer running along the bottom.">
+          </figure>
+          <div class="break-copy reveal" style="--delay: 80ms">
+            <h3 class="display display-m">Stand &amp; stretch</h3>
+            <p>Sometimes, you just need to freestyle. Reach, twist, whatever your back has been asking for.</p>
+            <dl class="spec mono">
+              <div><dt>Gets longer</dt><dd>Never</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="break" data-exercise="eyes">
+          <div class="rail"><div class="rail-sticky"><span class="time">3:38 PM</span><span class="label">Break 6</span></div></div>
+          <figure class="screen reveal">
+            <img src="img/eyes-960.webp" srcset="img/eyes-960.webp 960w, img/eyes-1600.webp 1600w" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 80vw, 640px" width="1600" height="900" loading="lazy" decoding="async" alt="The eye break takeover: Look at something 20 feet away, finished, with Confirm ready.">
+          </figure>
+          <div class="break-copy reveal" style="--delay: 80ms">
+            <h3 class="display display-m">20-20-20</h3>
+            <p>Your screen sits about two feet from your face, which is the whole problem.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section timed" id="moments" aria-labelledby="moments-title">
+      <div class="rail"><div class="rail-sticky"><span class="time">4:12 PM</span><span class="label">Paused, on a call</span></div></div>
+      <div>
+        <div class="section-head">
+          <h2 class="display display-l reveal" id="moments-title">It waits for a decent moment.</h2>
+          <p class="lede reveal" style="--delay: 80ms">The countdown only runs while you're at your Mac, and it sits still whenever interrupting you would be rude or pointless.</p>
+        </div>
+        <div class="rows">
+          <div class="row reveal"><h3 class="display display-s">On a call</h3><p>If another app is using your camera or microphone, or someone is sharing a screen with you, it waits until you hang up.</p></div>
+          <div class="row reveal"><h3 class="display display-s">Away from your desk</h3><p>Ten minutes without a keystroke or a mouse move pauses the countdown, and the time you were gone doesn't count.</p></div>
+          <div class="row reveal"><h3 class="display display-s">Lid closed</h3><p>Sleep pauses it too.</p></div>
+          <div class="row reveal"><h3 class="display display-s">Just got back</h3><p>You get at least two minutes before a break can start, so it never pounces the second you sit down.</p></div>
+          <div class="row reveal"><h3 class="display display-s">Walk weather</h3><p>Add your ZIP code and walks skip anything that feels colder than 45°F, plus rain and snow. The walk comes back later that day once things clear up.</p></div>
+          <div class="row reveal"><h3 class="display display-s">Walk hours</h3><p>Pick up to four windows for walks, say 7 to 8:30 AM and noon to 1, and keep them between sunrise and sunset if you like.</p></div>
+          <div class="row reveal"><h3 class="display display-s">A heads-up</h3><p>Turn on the 10-Second Heads-Up and a small countdown appears in the corner before each break.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section timed" id="targets" aria-labelledby="targets-title">
+      <div class="rail"><div class="rail-sticky"><span class="time">5:00 PM</span><span class="label">Targets checked</span></div></div>
+      <div>
+        <div class="section-head">
+          <h2 class="display display-l reveal" id="targets-title">Keep up, and it asks for a little more.</h2>
+          <p class="lede reveal" style="--delay: 80ms">After each squat, push-up, or sit-up break, CompyCoach looks at your last seven days of that exercise and adjusts the target, at most once a day.</p>
+        </div>
+        <div class="rules reveal">
+          <div class="rule">
+            <span class="label">Hit it 80% of the time or more</span>
+            <span class="rule-num">Up 10%</span>
+            <p class="body-s">Always at least one more rep.</p>
+          </div>
+          <div class="rule">
+            <span class="label">Anywhere in between</span>
+            <span class="rule-num">Holds</span>
+            <p class="body-s">Same target tomorrow.</p>
+          </div>
+          <div class="rule">
+            <span class="label">Hit it half the time or less</span>
+            <span class="rule-num">Down 10%</span>
+            <p class="body-s">Never below 5 squats, 4 push-ups or 5 sit-ups.</p>
+          </div>
+        </div>
+        <p class="note prose reveal">Misses against a higher target than today's don't count, so once a target comes down, it can climb right back as soon as you're hitting it. Stretches stay at 45 seconds and eye breaks at 20.</p>
+      </div>
+    </section>
+
+    <section class="section timed" id="menu" aria-labelledby="menu-title">
+      <div class="rail"><div class="rail-sticky"><span class="time">5:06 PM</span><span class="label">Menu bar</span></div></div>
+      <div>
+        <div class="section-head">
+          <h2 class="display display-l reveal" id="menu-title">Everything else lives in the menu bar.</h2>
+        </div>
+        <div class="menu-grid">
+          <figure class="menu-shot reveal">
+            <img src="img/menu.webp" width="920" height="920" loading="lazy" decoding="async" alt="The CompyCoach menu: today's tally, current targets, walk weather, Launch at Login, 10-Second Heads-Up, next break time, Skip Next, About, Check for Updates and Quit.">
+          </figure>
+          <div class="rows menu-list">
+            <div class="row reveal"><h3 class="display display-s">Today's tally</h3><p>What you've done so far, and your current targets.</p></div>
+            <div class="row reveal"><h3 class="display display-s">Next</h3><p>How long until the next break, or why it's paused.</p></div>
+            <div class="row reveal"><h3 class="display display-s">Home ZIP</h3><p>Turns on walk weather. Optional.</p></div>
+            <div class="row reveal"><h3 class="display display-s">Walk Hours</h3><p>Up to four windows for walks, with a daylight-only option.</p></div>
+            <div class="row reveal"><h3 class="display display-s">Launch at Login</h3><p>Starts CompyCoach when you log in, so it's there tomorrow too.</p></div>
+            <div class="row reveal"><h3 class="display display-s">Skip Next</h3><p>Pushes the next break back a full interval. Use sparingly.</p></div>
+            <div class="row reveal"><h3 class="display display-s">Check for Updates</h3><p>Asks GitHub whether there's a newer version.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section timed" id="install" aria-labelledby="install-title">
+      <div class="rail"><div class="rail-sticky"><span class="time">5:15 PM</span><span class="label">Install</span></div></div>
+      <div>
+        <div class="section-head">
+          <h2 class="display display-l reveal" id="install-title">Running in about a minute.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div class="step-copy"><h3 class="display display-s">Download the disk image</h3><p>Open <code>CompyCoach.dmg</code> once it lands in Downloads.</p></div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div class="step-copy"><h3 class="display display-s">Drag it into Applications</h3><p>The install window draws a big arrow, in case the direction is in doubt.</p></div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div class="step-copy"><h3 class="display display-s">Open it</h3><p>macOS asks once whether to open an app from the internet. Click Open, then look for the icon at the top right of your screen. Choose Launch at Login from its menu so it comes back after a restart.</p></div>
+          </li>
+        </ol>
+        <div class="install-cta reveal">
+          <a class="btn btn-primary" href="https://github.com/designbyproxy/CompyCoach/releases/latest/download/CompyCoach.dmg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+            Download for Mac
+          </a>
+          <p class="mono">Version <span data-version>1.0.5</span>, signed and notarized. <a class="link" href="https://github.com/designbyproxy/CompyCoach/releases/latest">Release notes</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section timed" id="source" aria-labelledby="source-title">
+      <div class="rail"><div class="rail-sticky"><span class="time">6:30 PM</span><span class="label">After hours</span></div></div>
+      <div>
+        <div class="section-head">
+          <h2 class="display display-l reveal" id="source-title">Open source, this page included.</h2>
+          <p class="lede reveal" style="--delay: 80ms">CompyCoach is MIT licensed and lives on GitHub. Read the code, report a bug, send a pull request, or fork it and teach it burpees.</p>
+        </div>
+        <nav class="links reveal" aria-label="CompyCoach on GitHub">
+          <a href="https://github.com/designbyproxy/CompyCoach">
+            <span class="display display-s">Source code <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            <span class="body-s">The Swift app, its build scripts, and the scripts that draw its pictures.</span>
+          </a>
+          <a href="https://github.com/designbyproxy/CompyCoach/issues">
+            <span class="display display-s">Report a bug <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            <span class="body-s">Bugs and ideas both go in GitHub issues.</span>
+          </a>
+          <a href="https://github.com/designbyproxy/CompyCoach/releases">
+            <span class="display display-s">Release notes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            <span class="body-s">What changed in each version, and every past download.</span>
+          </a>
+          <a href="https://github.com/designbyproxy/CompyCoach/tree/main/site">
+            <span class="display display-s">This page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            <span class="body-s">Plain HTML and CSS, plus a canvas port of the app's extruded type.</span>
+          </a>
+          <a href="https://github.com/designbyproxy/CompyCoach/blob/main/LICENSE">
+            <span class="display display-s">MIT License <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            <span class="body-s">Fork it and ship your own. Give it a new name and icon if you do.</span>
+          </a>
+        </nav>
+        <p class="note prose reveal">Build it yourself and it runs the same. It just carries your signature, or none.</p>
+      </div>
+    </section>
+
+    <section class="section timed" id="faq" aria-labelledby="faq-title">
+      <div class="rail"><div class="rail-sticky"><span class="time">9:41 PM</span><span class="label">Still reading?</span></div></div>
+      <div>
+        <div class="section-head">
+          <h2 class="display display-l reveal" id="faq-title">Questions people ask between sets.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is it really free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer"><p>Yes. No trial, and no paid tier waiting around the corner.</p></div>
+          </details>
+          <details>
+            <summary>Why does it take over the whole screen?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer"><p>Notifications are easy to swipe away, and you've had years of practice.</p></div>
+          </details>
+          <details>
+            <summary>Can I snooze it?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer"><p>Not from the takeover. Skip Next in the menu buys you one interval. Quitting works too, and it won't take it personally.</p></div>
+          </details>
+          <details>
+            <summary>Will it interrupt me on a call?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer"><p>No. It waits until you hang up.</p></div>
+          </details>
+          <details>
+            <summary>Does it use my camera or microphone?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer"><p>It checks whether another app is using them, without opening either one. The check never leaves your Mac.</p></div>
+          </details>
+          <details id="privacy">
+            <summary>What does it know about me?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer">
+              <p>Only what you confirm, saved in a folder on your Mac. It goes online in two cases: walk weather, if you add a ZIP (that goes to <a class="link" href="https://open-meteo.com">Open-Meteo</a>), and Check for Updates, which asks GitHub.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does this page track me?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer"><p>No analytics, no cookies. The page asks GitHub for the latest version number, and that's the only call it makes. The break countdown up top forgets you when you close the tab.</p></div>
+          </details>
+          <details>
+            <summary>Windows? Linux?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer"><p>Mac only. Call detection and the takeover lean hard on macOS. The code's open if you want to attempt a port.</p></div>
+          </details>
+          <details>
+            <summary>Can I choose my own exercises?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer"><p>Not yet. If there's one you'd add, <a class="link" href="https://github.com/designbyproxy/CompyCoach/issues">open an issue</a> and make your case.</p></div>
+          </details>
+          <details>
+            <summary>Is it safe to install?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer"><p>Release builds are signed by Designbyproxy LLC and notarized by Apple, so macOS can confirm nobody tampered with them. You can also read every line first.</p></div>
+          </details>
+          <details>
+            <summary>How do I uninstall it?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer"><p>Quit it from its menu, drag it from Applications to the Trash, and delete <code>~/Library/Application Support/CompyCoach</code> if you want your history gone too.</p></div>
+          </details>
+          <details>
+            <summary>Who makes it?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <div class="answer"><p>Rolf Nelson, who runs <a class="link" href="https://designbyproxy.com">Design by Proxy</a>, a product design practice.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <p class="display footer-claim">Your chair can spare you for a minute.</p>
+      <a class="btn btn-primary" href="https://github.com/designbyproxy/CompyCoach/releases/latest/download/CompyCoach.dmg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+        Download for Mac
+      </a>
+    </div>
+    <div class="footer-bottom">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/designbyproxy/CompyCoach">GitHub</a>
+        <a href="https://github.com/designbyproxy/CompyCoach/releases">Releases</a>
+        <a href="https://github.com/designbyproxy/CompyCoach/blob/main/LICENSE">MIT License</a>
+        <a href="#privacy" data-open-details>Privacy</a>
+        <span class="footer-meta">© 2026 Designbyproxy LLC</span>
+      </nav>
+      <div class="proxy">
+        <span class="label">Designed by Proxy</span>
+        <a class="display display-s" href="https://designbyproxy.com">
+          designbyproxy.com
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- The sample break. page.js opens it when the nav countdown runs out, or when the countdown is clicked. -->
+  <dialog class="takeover" id="break" aria-labelledby="break-ask">
+    <div class="takeover-inner">
+      <div class="takeover-grid">
+        <div class="ask display" id="break-ask">
+          <span class="ask-label" data-break-name>Squats</span>
+          <span class="ask-row">
+            <span class="ask-number extrude" data-break-target data-text="10">10</span>
+            <span class="ask-unit">Reps</span>
+          </span>
+        </div>
+
+        <form class="answer-col" data-break-form novalidate>
+          <label class="display answer-q" for="reps">How many<br>did you do?</label>
+          <input class="reps" id="reps" name="reps" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="0" autocomplete="off">
+          <button class="btn btn-primary" type="submit" disabled data-break-confirm>Confirm</button>
+        </form>
+
+        <div class="result" data-break-result hidden>
+          <p class="display display-l" data-result-title tabindex="-1"></p>
+          <p class="lede" data-result-body></p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/designbyproxy/CompyCoach/releases/latest/download/CompyCoach.dmg">Get the real one</a>
+            <button class="btn btn-outline" type="button" data-break-close>Back to the page</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="takeover-foot">
+        <p class="label">A sample break. Esc closes it.</p>
+        <button class="btn-text" type="button" data-break-close data-break-skip>I'm just reading a website</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

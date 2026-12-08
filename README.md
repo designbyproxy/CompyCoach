@@ -4,7 +4,7 @@
 
 Sitting all day slowly folds you into the shape of your chair. CompyCoach lives in your Mac's menu bar and, every hour or so, takes over the screen with something small to do: a few squats, a stretch, a walk around the block. Do it, tap Confirm, and get back to work. Each time you keep up, it asks for a little more.
 
-**[Download CompyCoach for Mac](https://github.com/designbyproxy/CompyCoach/releases/latest/download/CompyCoach.dmg)** 路 Free 路 macOS 13 (Ventura) or later 路 Apple silicon and Intel
+**[Download CompyCoach for Mac](https://github.com/designbyproxy/CompyCoach/releases/latest/download/CompyCoach.dmg)** 路 Free 路 macOS 13 (Ventura) or later 路 Apple silicon and Intel 路 [compycoach.designbyproxy.com](https://compycoach.designbyproxy.com)
 
 ## What a break looks like
 
@@ -98,6 +98,8 @@ Requires a recent Xcode.
 | `scripts/make-screenshots.sh` | Recaptures every image in `docs/screenshots/` from a debug build. Each takeover fills your screen for a few seconds while it runs. Pass names (`walk eyes`) to redo just those. |
 | `scripts/make-icons.swift` | Regenerates the app and menu bar icons from `logo.svg`. |
 | `scripts/make-dmg-background.swift` | Redraws the install window's background (`dmg/background.png` and `@2x`): the app icon extruded straight toward Applications into an arrowhead, in the same dithered pixel walls as the takeover's numbers. It warns if the arrow runs into a label Finder draws. |
+| `scripts/make-site-images.py` | Regenerates the website's images in `site/img/` (WebP takeovers, the menu, the social preview, icons) from `docs/screenshots/`. Run it after `make-screenshots.sh`. |
+| `scripts/make-site-fonts.sh` | Subsets the app's bundled fonts to Latin WOFF2 files in `site/fonts/`, so the website loads nothing from Google. |
 | `scripts/make-dmg-template.swift` | Redraws `dmg/template@2x.png`, a guide to where Finder draws the icons and labels in the install window (as laid out in `dmg/settings.py`). |
 
 Debug builds add test buttons to the bottom of the menu (Trigger Panel, Trigger Walk, Seed Test Data, and so on). The log in `~/Library/Application Support/CompyCoach/log.json` is append-only, one JSON object per line. `targets.json` holds the current targets.
@@ -109,6 +111,16 @@ gh release create v1.0 build/CompyCoach.dmg --title "CompyCoach 1.0" --notes "鈥
 ```
 
 The download links above always point at the newest release's `CompyCoach.dmg`.
+
+### The website
+
+[compycoach.designbyproxy.com](https://compycoach.designbyproxy.com) is the static page in `site/`, published to GitHub Pages by `.github/workflows/pages.yml` whenever `site/` changes on `main`. Its hero number counts the `data-exercise` rows on the page, so a new exercise needs a new row and nothing else. The version number comes from the GitHub releases API when the page loads. `site/js/extrude.js` is a canvas port of `ExtrudedText.swift`. To preview it, run `python3 -m http.server 4173 --directory site` and open http://localhost:4173.
+
+## License
+
+CompyCoach is open source under the [MIT License](LICENSE). Fork it, change it, ship your own. If you publish a build of your own, please give it a different name and icon so nobody mistakes it for this one. The license covers the code. The CompyCoach name and icon stay with Designbyproxy LLC.
+
+Release builds are signed with Designbyproxy LLC's Developer ID and notarized by Apple. Builds you make yourself with `scripts/package.sh` come out ad-hoc signed unless you have a Developer ID of your own.
 
 ---
 
