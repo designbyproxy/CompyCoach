@@ -106,6 +106,13 @@ final class TriggerEngine: ObservableObject {
     // The walk is offered again on later nudges today once conditions improve.
     private var walkOwedDate: Date?
 
+    // Set when the user comes back from a long absence (overnight, a long lunch, a sleep).
+    // The next nudge is then a desk exercise rather than a walk, stretch, or 20-20-20,
+    // none of which make sense when you've just sat down.
+    private var returnedFromLongAbsence = false
+    private var lastSampleDate = Date()
+    private static let longAbsence: TimeInterval = 60 * 60
+
     // Walk sits at the end so it fires roughly every 6 cycles.
     private let rotation: [Exercise] = [.squats, .pushups, .standStretch, .situps, .eyeRelax, .walk]
 
@@ -164,8 +171,16 @@ final class TriggerEngine: ObservableObject {
             // No need to probe for a call while a panel is already up.
             let inCall = panelShowing ? false : await CallDetector.isBlocking()
 
-            let due = countdown.step(now: Date(),
-                                     idleSeconds: Self.idleSeconds(),
+            let now = Date()
+            let idle = Self.idleSeconds()
+            // A long idle stretch, or a sample gap that big (the Mac slept), is a long absence.
+            if idle >= Self.longAbsence || now.timeIntervalSince(lastSampleDate) >= Self.longAbsence {
+                returnedFromLongAbsence = true
+            }
+            lastSampleDate = now
+
+            let due = countdown.step(now: now,
+                                     idleSeconds: idle,
                                      inCall: inCall,
                                      panelShowing: panelShowing)
             if due {
@@ -200,6 +215,10 @@ final class TriggerEngine: ObservableObject {
     // MARK: Exercise selection
 
     private func nextExercise() async -> Exercise {
+        if returnedFromLongAbsence {
+            returnedFromLongAbsence = false
+            return nextDeskExercise()
+        }
         let skips = walkSkipsToday()
         let walkOffToday = isWalkDoneToday() || skips.count >= 2
         let retryDue = skips.count == 1 && Date() >= skips[0] + Self.walkRetryDelay
@@ -234,6 +253,23 @@ final class TriggerEngine: ObservableObject {
             if await Self.walkConditionsOK() { return .walk }
             walkOwedDate = Date()
             continue
+        }
+    }
+
+    /// First nudge after a long absence: the next rep exercise in the rotation. The
+    /// walk stays owed (unless it's already done or put off) so it comes back later.
+    private func nextDeskExercise() -> Exercise {
+        while true {
+            let exercise = rotation[rotationIndex % rotation.count]
+            rotationIndex += 1
+            switch exercise {
+            case .squats, .pushups, .situps:
+                return exercise
+            case .walk:
+                if !isWalkDoneToday() && walkSkipsToday().isEmpty { walkOwedDate = Date() }
+            default:
+                break
+            }
         }
     }
 
